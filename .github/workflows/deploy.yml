@@ -22,7 +22,7 @@ jobs:
             echo "Erro: arquivo index.html não encontrado na raiz!"
             exit 1
           fi
-          if ! grep -qi "<header" index.html; then
+          if ! grep -Eqi "<header([[:space:]>])" index.html; then
             echo "Erro: tag <header> obrigatória não encontrada no index.html!"
             exit 1
           fi
